@@ -1,0 +1,26 @@
+
+name: Personal Budget Planner CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -f income-expense.html
+          test -f income-expense.js
+          test -f style.css
+
+      - name: Check JavaScript syntax
+        run: node --check income-expense.js
+
+      - name: CI completed
+        run: echo "All quality checks passed!"
